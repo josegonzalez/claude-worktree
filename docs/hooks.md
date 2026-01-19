@@ -31,12 +31,12 @@ hooks:
 
 ## Hook Properties
 
-| Property   | Required | Description |
-|------------|----------|-------------|
-| `name`     | Yes      | A friendly name for the hook (displayed in output) |
-| `run`      | Yes      | The command to execute |
-| `if_exists`| No       | File that must exist for the hook to run |
-| `optional` | No       | If true, failures don't stop execution (default: false) |
+| Property    | Required   | Description                                             |
+|------------ | ---------- | ------------------------------------------------------- |
+| `name`      |  Yes       | A friendly name for the hook (displayed in output)      |
+| `run`       |  Yes       | The command to execute                                  |
+| `if_exists` |  No        | File that must exist for the hook to run                |
+| `optional`  |  No        | If true, failures don't stop execution (default: false) |
 
 ## Examples
 
@@ -132,6 +132,7 @@ Project hooks are appended to global hooks and run after them.
 ### Hook failed
 
 If a hook fails:
+
 - Check the error message in the output
 - If the hook is optional, execution continues
 - If not optional, worktree creation stops
@@ -139,6 +140,7 @@ If a hook fails:
 ### Hook not running
 
 Check if:
+
 - The `if_exists` file actually exists in your repository
 - The hook is properly defined in your config
 - You haven't used `--no-hooks`
@@ -152,6 +154,7 @@ cw new feature/test
 ```
 
 Output shows:
+
 - `→ Running hook: command` - Hook is executing
 - `✓ hook completed` - Hook succeeded
 - `⊘ Skipping hook (file not found)` - Hook skipped due to if_exists

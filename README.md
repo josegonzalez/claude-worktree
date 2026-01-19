@@ -25,13 +25,14 @@ make build
 eval "$(claude-worktree shell-init bash)"  # or zsh
 ```
 
-2. Create a new worktree and start coding:
+1. Create a new worktree and start coding:
 
 ```bash
 cw new feature/auth
 ```
 
 This will:
+
 - Create a new git worktree for the `feature/auth` branch
 - Run setup hooks (npm install, go mod download, etc.)
 - Change to the worktree directory
@@ -39,7 +40,7 @@ This will:
 
 ## Commands
 
-```
+```text
 cw new <branch>           Create worktree + run hooks + cd + launch claude
 cw list                   List all worktrees
 cw remove <branch|path>   Remove worktree
