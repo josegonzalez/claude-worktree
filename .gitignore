@@ -1,0 +1,22 @@
+# Binaries
+claude-worktree
+cw
+*.exe
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+coverage.out
+*.test
+
+# Local config (example file is ok)
+.claude-worktree.yaml
