@@ -41,25 +41,25 @@ jobs:
         run: make release
 
       - name: Upload darwin-amd64 binary
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: claude-worktree-darwin-amd64
           path: dist/claude-worktree-darwin-amd64
 
       - name: Upload darwin-arm64 binary
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: claude-worktree-darwin-arm64
           path: dist/claude-worktree-darwin-arm64
 
       - name: Upload linux-amd64 binary
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: claude-worktree-linux-amd64
           path: dist/claude-worktree-linux-amd64
 
       - name: Upload linux-arm64 binary
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: claude-worktree-linux-arm64
           path: dist/claude-worktree-linux-arm64
