@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Run tests
+        run: make test
+
+      - name: Build binaries
+        run: make release
+
+      - name: Attest darwin-amd64 binary
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/claude-worktree-darwin-amd64
+
+      - name: Attest darwin-arm64 binary
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/claude-worktree-darwin-arm64
+
+      - name: Attest linux-amd64 binary
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/claude-worktree-linux-amd64
+
+      - name: Attest linux-arm64 binary
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/claude-worktree-linux-arm64
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/claude-worktree-darwin-amd64
+            dist/claude-worktree-darwin-arm64
+            dist/claude-worktree-linux-amd64
+            dist/claude-worktree-linux-arm64
